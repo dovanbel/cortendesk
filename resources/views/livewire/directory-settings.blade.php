@@ -91,6 +91,18 @@
                 @endforeach
 
                 @if ($active)
+                    <hr>
+                    <p class="text-muted fs-13 mb-2">{{ __('directory.import_help') }}</p>
+                    <button type="button" class="btn btn-light" wire:click="importPeople" wire:loading.attr="disabled" wire:target="importPeople"
+                            wire:confirm="{{ __('directory.import_confirm') }}">
+                        <i class="ri-user-add-line me-1"></i>{{ __('directory.import') }}
+                    </button>
+                    @foreach ($importResult as $line)
+                        <div class="mt-2 alert {{ $line['ok'] ? 'alert-success' : 'alert-warning' }} py-2 mb-0 fs-13">{{ $line['text'] }}</div>
+                    @endforeach
+                @endif
+
+                @if ($active)
                     <div class="form-text mt-3 {{ $sync === null ? '' : ($sync['ok'] ? 'text-success' : 'text-danger') }}">
                         @if ($sync === null)
                             {{ __('directory.sync_never') }}

@@ -6,6 +6,7 @@ use App\Contracts\Directory;
 use App\Models\ConsoleAudit;
 use App\Models\Setting;
 use App\Services\Directory\DirectoryConfig;
+use App\Services\Directory\DirectoryImport;
 use App\Services\Directory\DirectorySync;
 use App\Services\Directory\DirectoryUnavailable;
 use Illuminate\Support\Facades\Crypt;
@@ -46,6 +47,9 @@ class DirectorySettings extends Component
     /** @var list<array{ok: bool, text: string}> */
     public array $testResult = [];
 
+    /** @var list<array{ok: bool, text: string}> */
+    public array $importResult = [];
+
     public function mount(): void
     {
         $this->authorizeAdmin();
@@ -67,6 +71,7 @@ class DirectorySettings extends Component
         $this->authorizeAdmin();
         $this->saved = false;
         $this->testResult = [];
+        $this->importResult = [];
 
         $needed = $this->enabled ? 'required' : 'nullable';
         $this->validate([
@@ -112,12 +117,39 @@ class DirectorySettings extends Component
         $this->saved = true;
     }
 
+    /** Create the accounts of everyone in the allowed groups who has none yet. */
+    public function importPeople(DirectoryImport $import): void
+    {
+        $this->authorizeAdmin();
+        $this->saved = false;
+        $this->testResult = [];
+        $this->importResult = [];
+        if (! DirectoryConfig::enabled()) {
+            return;
+        }
+
+        try {
+            $result = $import->run();
+        } catch (DirectoryUnavailable $e) {
+            $this->importResult[] = ['ok' => false, 'text' => __('directory.test_failed', ['error' => $e->getMessage()])];
+
+            return;
+        }
+
+        $this->importResult[] = ['ok' => true, 'text' => __('directory.import_done', ['created' => count($result['created']), 'existing' => $result['existing']])];
+        if ($result['taken'] !== []) {
+            $names = implode(', ', array_slice($result['taken'], 0, 20)).(count($result['taken']) > 20 ? ', …' : '');
+            $this->importResult[] = ['ok' => false, 'text' => __('directory.import_taken', ['names' => $names])];
+        }
+    }
+
     /** Try the saved settings: reach the server, read the groups, compare the lockout limits. */
     public function test(): void
     {
         $this->authorizeAdmin();
         $this->saved = false;
         $this->testResult = [];
+        $this->importResult = [];
         $directory = app(Directory::class);
 
         try {

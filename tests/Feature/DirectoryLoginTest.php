@@ -11,6 +11,7 @@ use App\Models\LoginLog;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\Directory\DirectoryConfig;
+use App\Services\Directory\DirectoryImport;
 use App\Services\Directory\DirectoryLogin;
 use App\Services\Directory\DirectorySync;
 use App\Services\Directory\DirectoryUnavailable;
@@ -518,4 +519,77 @@ it('writes why a sign-in failed to the login log', function () {
     webSignIn('nobody', 'x');
 
     expect(LoginLog::latest('id')->first()->note)->toBe('not in an allowed directory group');
+});
+
+function importPeople(?User $as = null)
+{
+    return Livewire::actingAs($as ?? User::factory()->admin()->create())->test(DirectorySettings::class)->call('importPeople');
+}
+
+it('imports everyone who may sign in, ready for devices to be assigned', function () {
+    $fake = directory();
+    $fake->add('carol', ['disabled' => true]);
+    $fake->add('dave', ['expiresAt' => now()->subDay()->timestamp]);
+
+    importPeople()->assertSee('Accounts created: 2. Already had one: 0.');
+
+    $alice = User::firstWhere('username', 'alice');
+    expect($alice->isDirectoryUser())->toBeTrue()
+        ->and($alice->directory_id)->toBe(md5('alice'))
+        ->and([$alice->is_admin, $alice->is_active, $alice->name, $alice->email])->toBe([false, true, 'Alice', 'alice@example.test'])
+        ->and(User::whereIn('username', ['carol', 'dave'])->exists())->toBeFalse()
+        ->and(ConsoleAudit::where('action', 'user.create')->count())->toBe(2)
+        ->and($fake->asked)->toBe(0);
+
+    // The imported account is the one the person then signs in to.
+    linkDevice('100000001', ['user_id' => $alice->id]);
+    $token = appSignIn('alice', 'windows-alice', '100000002')->assertOk()->json('access_token');
+    expect(User::where('username', 'alice')->count())->toBe(1)
+        ->and($this->getJson('/api/peers?current=1&pageSize=100', ['Authorization' => "Bearer $token"])->json('data.0.id'))->toBe('100000001');
+});
+
+it('leaves existing accounts alone when it imports, also the second time', function () {
+    $fake = directory();
+    $local = User::factory()->create(['username' => 'Bob', 'name' => 'Local Bob']);
+    webSignIn('alice', 'windows-alice');
+    auth()->logout();
+    User::firstWhere('username', 'alice')->update(['is_active' => false]);
+
+    foreach ([1, 2] as $time) {
+        importPeople()->assertSee('Accounts created: 0. Already had one: 1.')->assertSee('bob')->assertSee('cortendesk:directory-link');
+    }
+
+    expect($local->fresh()->auth_provider)->toBe('local')
+        ->and($local->fresh()->name)->toBe('Local Bob')
+        ->and(Hash::check('password', $local->fresh()->password))->toBeTrue()
+        ->and(User::firstWhere('username', 'alice')->is_active)->toBeFalse();
+});
+
+it('hashes one unusable password for a whole import, and accepts it nowhere', function () {
+    $fake = directory();
+    foreach (range(1, 60) as $i) {
+        $fake->add("person$i");
+    }
+    $result = app(DirectoryImport::class)->run();
+
+    $imported = User::where('auth_provider', User::PROVIDER_DIRECTORY);
+    expect($result['created'])->toHaveCount(62)
+        ->and($imported->distinct()->count('password'))->toBe(1);
+    appSignIn('person7', $imported->first()->password)->assertJsonMissing(['type' => 'access_token']);
+});
+
+it('imports nothing while the directory is off, away, or for anyone but an administrator', function () {
+    directory(enabled: false);
+    importPeople()->assertSet('importResult', []);
+    expect(User::where('auth_provider', User::PROVIDER_DIRECTORY)->exists())->toBeFalse();
+
+    directory()->down = 'no route to host';
+    importPeople()->assertSee('no route to host');
+    expect(User::where('auth_provider', User::PROVIDER_DIRECTORY)->exists())->toBeFalse();
+
+    directory();
+    $page = Livewire::actingAs($admin = User::factory()->admin()->create())->test(DirectorySettings::class);
+    $admin->forceFill(['is_admin' => false])->save();
+    $page->call('importPeople')->assertForbidden();
+    expect(User::where('auth_provider', User::PROVIDER_DIRECTORY)->exists())->toBeFalse();
 });

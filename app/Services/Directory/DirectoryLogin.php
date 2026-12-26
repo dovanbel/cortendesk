@@ -116,16 +116,7 @@ class DirectoryLogin
                 return new DirectoryResult(message: __('directory.name_taken'), note: 'username belongs to another account');
             }
 
-            $user = new User;
-            $user->forceFill([
-                'username' => $entry->username,
-                // Never usable: handles() sends this account to the directory.
-                'password' => Str::random(64),
-                'is_admin' => false,
-                'is_active' => true,
-                'auth_provider' => User::PROVIDER_DIRECTORY,
-                'directory_id' => $entry->id,
-            ]);
+            $user = self::newAccount($entry, Str::random(64));
         } elseif (! $user->is_active && $user->directory_disabled_at === null) {
             return new DirectoryResult(message: __('messages.account_disabled_contact'), note: 'account disabled');
         } elseif (! $user->is_active) {
@@ -138,6 +129,19 @@ class DirectoryLogin
         $user->save();
 
         return new DirectoryResult(user: $user);
+    }
+
+    /** An unsaved account for this person. The password is never usable: handles() sends them to the directory. */
+    public static function newAccount(DirectoryUser $entry, #[\SensitiveParameter] string $password): User
+    {
+        return (new User)->forceFill([
+            'username' => $entry->username,
+            'password' => $password,
+            'is_admin' => false,
+            'is_active' => true,
+            'auth_provider' => User::PROVIDER_DIRECTORY,
+            'directory_id' => $entry->id,
+        ]);
     }
 
     /** Take over name, email and a renamed login, unless another account holds them. */
