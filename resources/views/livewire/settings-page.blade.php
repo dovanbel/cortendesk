@@ -631,6 +631,13 @@
             </div>
         </div>
 
+        {{-- ======================= ACTIVE DIRECTORY ====================== --}}
+        @if (auth()->user()?->is_admin)
+            <div class="tab-pane {{ $tab === 'sso' ? 'show active' : '' }}">
+                <livewire:directory-settings />
+            </div>
+        @endif
+
         {{-- ============================ EMAIL ============================ --}}
         <div class="tab-pane {{ $tab === 'email' ? 'show active' : '' }}">
             <div class="row">

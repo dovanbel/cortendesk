@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Http\Middleware\RequireTwoFactor;
 use App\Models\ConsoleAudit;
 use App\Models\User;
+use App\Services\Directory\DirectoryLogin;
 use App\Services\OidcService;
 use App\Support\TwoFactor;
 use Illuminate\Support\Facades\Hash;
@@ -109,7 +110,7 @@ class TwoFactorSettings extends Component
             'disablePassword' => ['required', 'string'],
         ], [], ['disablePassword' => 'password']);
 
-        if (! Hash::check($this->disablePassword, $user->password)) {
+        if (! app(DirectoryLogin::class)->passwordMatches($user, $this->disablePassword)) {
             $this->addError('disablePassword', __('messages.password_incorrect'));
 
             return;
@@ -149,7 +150,7 @@ class TwoFactorSettings extends Component
             'disablePassword' => ['required', 'string'],
         ], [], ['disablePassword' => 'password']);
 
-        if (! Hash::check($this->disablePassword, $user->password)) {
+        if (! app(DirectoryLogin::class)->passwordMatches($user, $this->disablePassword)) {
             $this->addError('disablePassword', __('messages.password_incorrect'));
 
             return;

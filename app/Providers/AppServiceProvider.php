@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Contracts\Directory;
 use App\Contracts\HealthProbeLimiter;
 use App\Contracts\IdServerConsole;
 use App\Contracts\RelayConsole;
@@ -13,6 +14,7 @@ use App\Models\AuditFileTransfer;
 use App\Models\ClientToken;
 use App\Models\ConsoleAudit;
 use App\Models\LoginLog;
+use App\Services\Directory\LdapDirectory;
 use App\Services\FileHealthProbeLimiter;
 use App\Services\HbbrConsole;
 use App\Services\HbbsConsole;
@@ -32,6 +34,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(TcpProbe::class, SocketTcpProbe::class);
+        $this->app->bind(Directory::class, LdapDirectory::class);
         $this->app->bind(HealthProbeLimiter::class, FileHealthProbeLimiter::class);
         $this->app->bind(RelayConsole::class, HbbrConsole::class);
         $this->app->bind(IdServerConsole::class, HbbsConsole::class);

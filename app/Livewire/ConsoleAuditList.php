@@ -80,6 +80,7 @@ class ConsoleAuditList extends Component
         'role.delete' => 'Role deleted',
         'session.disconnect' => 'Session disconnected',
         'settings.update' => 'Settings updated',
+        'settings.directory' => 'Active Directory settings changed',
         'settings.server-access' => 'Server access changed',
         'settings.server-ip-match' => 'Server IP matching changed',
         'settings.relay-limits' => 'Relay bandwidth changed',

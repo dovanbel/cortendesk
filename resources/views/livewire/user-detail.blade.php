@@ -60,6 +60,8 @@
                             <dd>
                                 @if ($user->isSsoPending())
                                     <span class="badge bg-warning-subtle text-warning">{{ __('users.sso_awaiting_approval') }}</span>
+                                @elseif ($user->isDirectoryUser())
+                                    {{ __('directory.active_directory') }}
                                 @elseif ($user->isSsoProvisioned())
                                     {{ __('users.sso_only') }}
                                 @elseif ($user->isSsoLinked())

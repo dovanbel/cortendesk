@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Contracts\TcpProbe;
 use App\Models\Device;
 use App\Models\Setting;
+use App\Services\Directory\DirectoryConfig;
+use App\Services\Directory\DirectorySync;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -74,6 +76,8 @@ class FleetDiagnostics
             'scheduler' => ['ok' => $schedulerFresh, 'last_seen_at' => $schedulerAt],
             // Whether hbbs is following this console's device policy (#81, #82).
             'server_link' => ServerLink::status() + ['mode' => ServerLink::mode()],
+            // Null while Active Directory sign-in is off. No server names here.
+            'directory' => DirectoryConfig::enabled() ? (DirectorySync::status() ?? ['ok' => null, 'at' => null]) : null,
             'fleet' => [
                 'total' => Device::query()->approved()->count(),
                 'online' => Device::query()->approved()->online()->count(),
@@ -106,6 +110,8 @@ class FleetDiagnostics
     public function sanitized(): array
     {
         $report = $this->report();
+        // An error can name servers, groups and accounts.
+        unset($report['directory']['message']);
 
         foreach (['id_server', 'relay_server'] as $name) {
             $report['services'][$name] = [

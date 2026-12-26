@@ -64,6 +64,7 @@ return [
     'audit_action_role_delete' => 'Роль видалено',
     'audit_action_role_update' => 'Роль оновлено',
     'audit_action_session_disconnect' => 'Сеанс відключено',
+    'audit_action_settings_directory' => 'Налаштування Active Directory змінено',
     'audit_action_settings_mail_test' => 'Тестовий лист надіслано',
     'audit_action_settings_notification_test' => 'Тестове сповіщення надіслано',
     'audit_action_settings_presence_snooze' => 'Сповіщення про присутність тимчасово вимкнено',

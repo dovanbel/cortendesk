@@ -61,7 +61,16 @@
     </div>
 
     {{-- --------------------------------------------------------------- Password --}}
-    @if ($user->isSsoProvisioned())
+    @if ($user->isDirectoryUser())
+        <div class="card">
+            <div class="card-header">
+                <h4 class="header-title">{{ __('common.password') }}</h4>
+            </div>
+            <div class="card-body text-muted">
+                <i class="ri-windows-line me-1"></i>{{ __('directory.password_in_windows') }}
+            </div>
+        </div>
+    @elseif ($user->isSsoProvisioned())
         <div class="card">
             <div class="card-header">
                 <h4 class="header-title">{{ __('common.password') }}</h4>

@@ -64,6 +64,7 @@ return [
     'audit_action_role_delete' => 'Szerepkör törölve',
     'audit_action_role_update' => 'Szerepkör módosítva',
     'audit_action_session_disconnect' => 'Munkamenet bontva',
+    'audit_action_settings_directory' => 'Active Directory-beállítások módosítva',
     'audit_action_settings_mail_test' => 'Teszt-e-mail elküldve',
     'audit_action_settings_notification_test' => 'Tesztértesítés elküldve',
     'audit_action_settings_presence_snooze' => 'Jelenléti értesítések szüneteltetve',

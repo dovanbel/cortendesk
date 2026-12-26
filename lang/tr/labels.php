@@ -64,6 +64,7 @@ return [
     'audit_action_role_delete' => 'Rol silindi',
     'audit_action_role_update' => 'Rol güncellendi',
     'audit_action_session_disconnect' => 'Oturum bağlantısı kesildi',
+    'audit_action_settings_directory' => 'Active Directory ayarları değiştirildi',
     'audit_action_settings_mail_test' => 'Test e-postası gönderildi',
     'audit_action_settings_notification_test' => 'Test bildirimi gönderildi',
     'audit_action_settings_presence_snooze' => 'Çevrimiçi durum uyarıları ertelendi',

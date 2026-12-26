@@ -64,6 +64,7 @@ return [
     'audit_action_role_delete' => 'Rôle supprimé',
     'audit_action_role_update' => 'Rôle mis à jour',
     'audit_action_session_disconnect' => 'Session déconnectée',
+    'audit_action_settings_directory' => 'Paramètres Active Directory modifiés',
     'audit_action_settings_mail_test' => 'E-mail de test envoyé',
     'audit_action_settings_notification_test' => 'Notification de test envoyée',
     'audit_action_settings_presence_snooze' => 'Alertes de présence suspendues',

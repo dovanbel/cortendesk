@@ -64,6 +64,7 @@ return [
     'audit_action_role_delete' => 'Rol verwijderd',
     'audit_action_role_update' => 'Rol bijgewerkt',
     'audit_action_session_disconnect' => 'Sessie verbroken',
+    'audit_action_settings_directory' => 'Active Directory-instellingen gewijzigd',
     'audit_action_settings_mail_test' => 'Test-e-mail verzonden',
     'audit_action_settings_notification_test' => 'Testmelding verzonden',
     'audit_action_settings_presence_snooze' => 'Aanwezigheidsmeldingen gepauzeerd',

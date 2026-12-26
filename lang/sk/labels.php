@@ -64,6 +64,7 @@ return [
     'audit_action_role_delete' => 'Odstránenie roly',
     'audit_action_role_update' => 'Úprava roly',
     'audit_action_session_disconnect' => 'Odpojenie relácie',
+    'audit_action_settings_directory' => 'Zmena nastavení Active Directory',
     'audit_action_settings_mail_test' => 'Odoslanie skúšobného e-mailu',
     'audit_action_settings_notification_test' => 'Odoslanie skúšobného upozornenia',
     'audit_action_settings_presence_snooze' => 'Odloženie upozornení na dostupnosť',

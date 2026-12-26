@@ -148,6 +148,7 @@ class PasswordResetController extends Controller
     {
         return $user->is_active
             && ! $user->isSsoProvisioned()
+            && ! $user->isDirectoryUser()
             && ! $user->isSsoPending()
             && trim((string) $user->email) !== '';
     }
@@ -157,6 +158,7 @@ class PasswordResetController extends Controller
         return match (true) {
             ! $user->is_active => 'account disabled',
             $user->isSsoProvisioned() => 'SSO-provisioned account has no password',
+            $user->isDirectoryUser() => 'password is managed in Active Directory',
             $user->isSsoPending() => 'account awaiting approval',
             default => 'no email address on the account',
         };

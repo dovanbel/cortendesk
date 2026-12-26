@@ -13,6 +13,7 @@ use App\Models\LoginLog;
 use App\Models\User;
 use App\Services\AppriseNotifications;
 use App\Services\DeviceEnrollment;
+use App\Services\Directory\DirectoryLogin;
 use App\Services\MailSettings;
 use App\Services\OidcService;
 use App\Support\LoginEmailVerification;
@@ -99,12 +100,21 @@ class ClientAuthController extends Controller
         $deviceInfo = (array) $request->input('deviceInfo', []);
 
         $user = User::forLogin($username);
+        $directory = null;
+        if (DirectoryLogin::handles($user)) {
+            $directory = app(DirectoryLogin::class)->attempt($username, $password);
+            $user = $directory->user;
+        }
         $ok = $user !== null
             && $user->is_active
             && $password !== ''
-            && Hash::check($password, $user->password);
+            && ($directory !== null || Hash::check($password, $user->password));
 
-        $this->log($request, $username, $ok ? $user : null, $ok);
+        $this->log($request, $username, $ok ? $user : null, $ok, $directory?->note);
+
+        if ($directory?->unavailable) {
+            return response()->json(['error' => $directory->message]);
+        }
 
         if (! $ok) {
             // Same reasoning as the console form: unauthenticated, repeatable,
@@ -118,7 +128,7 @@ class ClientAuthController extends Controller
             );
 
             // The client shows this message verbatim (after i18n lookup).
-            return response()->json(['error' => 'Wrong credentials']);
+            return response()->json(['error' => $directory->message ?? 'Wrong credentials']);
         }
 
         // The console form's refusals, in the same order.

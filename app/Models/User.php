@@ -55,6 +55,9 @@ class User extends Authenticatable
         'zh_CN' => '简体中文',
     ];
 
+    /** auth_provider of accounts whose password lives in Active Directory. */
+    public const PROVIDER_DIRECTORY = 'ldap';
+
     /** The saved theme, or dark when none is saved. */
     public function themePreference(): string
     {
@@ -121,6 +124,7 @@ class User extends Authenticatable
             // First-run guide: either stamp means stop offering it.
             'setup_wizard_dismissed_at' => 'datetime',
             'setup_wizard_completed_at' => 'datetime',
+            'directory_disabled_at' => 'datetime',
         ];
     }
 
@@ -155,6 +159,14 @@ class User extends Authenticatable
         });
 
         static::deleted(fn () => Strategy::recomputeAll());
+
+        // An administrator's enable or disable replaces the directory sync's:
+        // someone they disabled is not switched back on by it.
+        static::updating(function (User $user) {
+            if ($user->isDirty('is_active') && ! $user->isDirty('directory_disabled_at')) {
+                $user->directory_disabled_at = null;
+            }
+        });
     }
 
     public function devices(): HasMany
@@ -240,6 +252,15 @@ class User extends Authenticatable
     public function isSsoProvisioned(): bool
     {
         return $this->auth_provider === 'oidc';
+    }
+
+    /**
+     * Does this account sign in with its Active Directory password? CortenDesk
+     * holds no usable password for it, and Windows is where it is changed.
+     */
+    public function isDirectoryUser(): bool
+    {
+        return $this->auth_provider === self::PROVIDER_DIRECTORY;
     }
 
     /** Is this account linked to an SSO identity (provisioned or linked)? */

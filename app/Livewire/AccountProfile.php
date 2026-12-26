@@ -85,6 +85,12 @@ class AccountProfile extends Component
             return;
         }
 
+        if ($user->isDirectoryUser()) {
+            $this->addError('currentPassword', __('directory.password_in_windows'));
+
+            return;
+        }
+
         $this->validate([
             'currentPassword' => ['required', 'string'],
             'password' => ['required', 'string', 'min:8', 'same:passwordConfirmation'],

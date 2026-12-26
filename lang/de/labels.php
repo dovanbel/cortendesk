@@ -64,6 +64,7 @@ return [
     'audit_action_role_delete' => 'Rolle gelöscht',
     'audit_action_role_update' => 'Rolle aktualisiert',
     'audit_action_session_disconnect' => 'Sitzung getrennt',
+    'audit_action_settings_directory' => 'Active-Directory-Einstellungen geändert',
     'audit_action_settings_mail_test' => 'Test-E-Mail gesendet',
     'audit_action_settings_notification_test' => 'Testbenachrichtigung gesendet',
     'audit_action_settings_presence_snooze' => 'Online-Status-Alarme pausiert',

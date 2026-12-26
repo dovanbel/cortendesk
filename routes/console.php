@@ -35,5 +35,8 @@ Schedule::command('cortendesk:close-stale-sessions')->everyFiveMinutes()->withou
 // Presence transitions for configurable Apprise notifications.
 Schedule::command('cortendesk:check-device-notifications')->everyMinute()->withoutOverlapping(10, $releaseOnSignals);
 
+// Close accounts that are closed in Active Directory (no-op while it is off).
+Schedule::command('cortendesk:directory-sync')->everyTwoMinutes()->withoutOverlapping(10, $releaseOnSignals);
+
 // Proves the scheduler is alive, for the diagnostics page.
 Schedule::command('cortendesk:diagnostics-heartbeat')->everyMinute()->withoutOverlapping(10, $releaseOnSignals);

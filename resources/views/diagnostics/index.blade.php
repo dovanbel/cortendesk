@@ -26,6 +26,13 @@
                 .($report['server_link']['mode'] === 'approved' ? ' '.__('diagnostics.server_access_approved_only') : '')],
             ['label' => __('diagnostics.smtp'), 'ok' => $report['smtp']['configured'] ? $report['smtp']['healthy'] : null, 'detail' => \App\Support\Label::text($report['smtp']['note'])],
         ];
+        if ($report['directory'] !== null) {
+            $checks[] = ['label' => __('directory.active_directory'), 'ok' => $report['directory']['ok'], 'detail' => match ($report['directory']['ok']) {
+                true => __('directory.sync_ok', ['when' => \Illuminate\Support\Carbon::parse($report['directory']['at'])->diffForHumans()]),
+                false => __('directory.sync_failed', ['when' => \Illuminate\Support\Carbon::parse($report['directory']['at'])->diffForHumans(), 'error' => $report['directory']['message']]),
+                default => __('directory.sync_never'),
+            }];
+        }
     @endphp
 
     <div class="row g-3">

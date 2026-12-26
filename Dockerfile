@@ -46,10 +46,10 @@ RUN php -r 'exit(version_compare(PHP_VERSION, "8.5.13", ">=") ? 0 : 1);' \
 # apk upgrade takes Alpine's security fixes: the base image keeps the package
 # versions it was built with (musl, curl, expat and so on).
 RUN apk upgrade --no-cache \
-    && apk add --no-cache nginx supervisor icu-libs gettext curl \
-    && apk add --no-cache --virtual .build icu-dev openssl-dev \
+    && apk add --no-cache nginx supervisor icu-libs gettext curl libldap \
+    && apk add --no-cache --virtual .build icu-dev openssl-dev openldap-dev \
     && docker-php-ext-configure ftp --with-ftp-ssl \
-    && docker-php-ext-install -j"$(nproc)" pdo_mysql bcmath intl ftp \
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql bcmath intl ftp ldap \
     && apk del .build
 
 # Same guard for nginx, which comes from the Alpine repos. 1.30.7 fixes

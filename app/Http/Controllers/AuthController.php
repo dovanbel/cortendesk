@@ -9,6 +9,7 @@ use App\Models\LoginLog;
 use App\Models\TrustedDevice;
 use App\Models\User;
 use App\Services\AppriseNotifications;
+use App\Services\Directory\DirectoryLogin;
 use App\Services\MailSettings;
 use App\Services\OidcService;
 use App\Support\LoginEmailVerification;
@@ -116,12 +117,15 @@ class AuthController extends Controller
         // challenge before a real session is written.
         // Sign in with the stored spelling, so Admin finds admin on every database (#222).
         $account = User::forLogin($credentials['username']);
-        $ok = Auth::validate([
+        $directory = DirectoryLogin::handles($account)
+            ? app(DirectoryLogin::class)->attempt($credentials['username'], $credentials['password'])
+            : null;
+        $ok = $directory ? $directory->user !== null : Auth::validate([
             'username' => $account?->username ?? $credentials['username'],
             'password' => $credentials['password'],
             'is_active' => true,
         ]);
-        $user = $ok ? Auth::getLastAttempted() : null;
+        $user = $ok ? ($directory->user ?? Auth::getLastAttempted()) : null;
 
         LoginLog::create([
             'user_id' => $user?->id,
@@ -129,7 +133,15 @@ class AuthController extends Controller
             'client' => 'web',
             'ip' => $request->ip(),
             'successful' => $ok,
+            'note' => $directory?->note,
         ]);
+
+        // Nobody judged the password, so this was not a wrong guess.
+        if ($directory?->unavailable) {
+            return back()
+                ->withInput($request->only('username'))
+                ->withErrors(['username' => $directory->message]);
+        }
 
         if (! $ok || ! $user) {
             RateLimiter::hit($accountKey, self::DECAY);
@@ -149,7 +161,7 @@ class AuthController extends Controller
 
             return back()
                 ->withInput($request->only('username'))
-                ->withErrors(['username' => __('messages.invalid_credentials')]);
+                ->withErrors(['username' => $directory->message ?? __('messages.invalid_credentials')]);
         }
 
         // Clear only the account counter. The address counter deliberately

@@ -64,6 +64,7 @@ return [
     'audit_action_role_delete' => '角色已删除',
     'audit_action_role_update' => '角色已更新',
     'audit_action_session_disconnect' => '会话已断开',
+    'audit_action_settings_directory' => 'Active Directory 设置已更改',
     'audit_action_settings_mail_test' => '测试邮件已发送',
     'audit_action_settings_notification_test' => '测试通知已发送',
     'audit_action_settings_presence_snooze' => '在线状态告警已暂停',
