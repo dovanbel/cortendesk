@@ -23,6 +23,7 @@ return [
     'sanitized_json' => 'Hassas verilerden arındırılmış JSON',
     'scheduler' => 'Zamanlayıcı',
     'server_access_approved_only' => 'Sunucu erişimi: yalnızca onaylı cihazlar.',
+    'server_access_assigned_only' => 'Sunucu erişimi: yalnızca atanmış cihazlar.',
     'silent_24h' => '24 saati aşkın süredir sessiz',
     'smtp' => 'SMTP',
     'status_failed' => 'Başarısız',

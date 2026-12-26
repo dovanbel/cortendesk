@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Benutzer',
     'serverlink_note_fresh' => 'Der ID-Server hat die Richtlinie :when abgerufen.',
     'serverlink_note_never_fetched' => 'Konfiguriert, aber der ID-Server hat die Richtlinie noch nie abgerufen.',
+    'serverlink_note_no_user_access' => 'Der ID-Server ist zu alt für „Nur zugewiesene Geräte“. Er setzt nur genehmigte Geräte durch: Jeder angemeldete Benutzer kann jedes genehmigte Gerät erreichen.',
     'serverlink_note_not_configured' => 'Nicht konfiguriert. Der Modus „Nur genehmigte Geräte“ und Geräte mit „Nur eingehend“ werden nicht durchgesetzt.',
     'serverlink_note_stale' => 'Der ID-Server hat die Richtlinie zuletzt :when abgerufen.',
     'strategy_choice_access_mode_custom' => 'Benutzerdefiniert (Steuerelemente unten verwenden)',

@@ -23,6 +23,7 @@ return [
     'sanitized_json' => 'Megtisztított JSON',
     'scheduler' => 'Ütemező',
     'server_access_approved_only' => 'Kiszolgáló-hozzáférés: csak jóváhagyott eszközök.',
+    'server_access_assigned_only' => 'Kiszolgáló-hozzáférés: csak hozzárendelt eszközök.',
     'silent_24h' => '24+ órája néma',
     'smtp' => 'SMTP',
     'status_failed' => 'Hibás',

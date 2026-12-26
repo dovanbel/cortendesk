@@ -22,6 +22,14 @@ class ServerLink
 
     public const MODE_APPROVED = 'approved';
 
+    /** Approved-only, and each user reaches only the devices they can see. */
+    public const MODE_ASSIGNED = 'assigned';
+
+    public const MODES = [self::MODE_OPEN, self::MODE_APPROVED, self::MODE_ASSIGNED];
+
+    /** What hbbs puts in its User-Agent when it enforces MODE_ASSIGNED. */
+    private const AGENT_USER_ACCESS = '(user-access)';
+
     /** Web client tickets live this long; the page mints a fresh one on load. */
     public const TICKET_TTL_SECONDS = 12 * 3600;
 
@@ -61,9 +69,9 @@ class ServerLink
 
     public static function mode(): string
     {
-        return Setting::get('server_access_mode', self::MODE_OPEN) === self::MODE_APPROVED
-            ? self::MODE_APPROVED
-            : self::MODE_OPEN;
+        $mode = Setting::get('server_access_mode', self::MODE_OPEN);
+
+        return in_array($mode, self::MODES, true) ? $mode : self::MODE_OPEN;
     }
 
     /**
@@ -72,18 +80,32 @@ class ServerLink
      * go out as sha256 hashes, keyed to the device they were issued to, so
      * hbbs can tell which device a signed-in client is.
      *
-     * @return array{mode: string, allow: list<string>, incoming_only: list<string>, tokens: object, ip_match: bool}
+     * Assigned-only mode is sent as `approved` plus `user_access`, so an hbbs
+     * too old to know the second still enforces the first instead of treating
+     * an unknown mode as open.
+     *
+     * @return array{mode: string, allow: list<string>, incoming_only: list<string>, tokens: object, ip_match: bool, user_access?: true, token_users?: object, all_access?: list<string>, user_devices?: object}
      */
     public function policy(): array
     {
         $allow = [];
         $incomingOnly = [];
+        $byOwner = [];
+        $byGroup = [];
+        $mode = self::mode();
+        $assigned = $mode === self::MODE_ASSIGNED;
 
         Device::query()->approved()
-            ->select(['id', 'rustdesk_id', 'can_initiate'])
+            ->select(['id', 'rustdesk_id', 'can_initiate', 'user_id', 'device_group_id'])
             ->orderBy('id')
-            ->chunk(2000, function ($devices) use (&$allow, &$incomingOnly) {
+            ->chunk(2000, function ($devices) use (&$allow, &$incomingOnly, &$byOwner, &$byGroup, $assigned) {
                 foreach ($devices as $device) {
+                    if ($assigned && $device->user_id !== null) {
+                        $byOwner[$device->user_id][] = $device->rustdesk_id;
+                    }
+                    if ($assigned && $device->device_group_id !== null) {
+                        $byGroup[$device->device_group_id][] = $device->rustdesk_id;
+                    }
                     if ($device->can_initiate) {
                         $allow[] = $device->rustdesk_id;
                     } else {
@@ -93,31 +115,82 @@ class ServerLink
             });
 
         $tokens = [];
+        $tokenUsers = [];
         ClientToken::query()
             ->whereNotNull('device_id')->where('device_id', '!=', '')
             ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))
             ->orderBy('id')
-            ->select(['id', 'token', 'device_id'])
-            ->chunk(2000, function ($rows) use (&$tokens) {
+            ->select(['id', 'token', 'device_id', 'user_id'])
+            ->chunk(2000, function ($rows) use (&$tokens, &$tokenUsers) {
                 foreach ($rows as $row) {
-                    $tokens[hash('sha256', $row->token)] = (string) $row->device_id;
+                    $hash = hash('sha256', $row->token);
+                    $tokens[$hash] = (string) $row->device_id;
+                    if ($row->user_id !== null) {
+                        $tokenUsers[$hash] = (string) $row->user_id;
+                    }
                 }
             });
         ksort($tokens);
+        ksort($tokenUsers);
 
-        return [
-            'mode' => self::mode(),
+        $policy = [
+            'mode' => $assigned ? self::MODE_APPROVED : $mode,
             'allow' => $allow,
             'incoming_only' => $incomingOnly,
             'tokens' => (object) $tokens,
-            'ip_match' => self::ipMatch(),
+            // An address identifies a device, not a user.
+            'ip_match' => ! $assigned && self::ipMatch(),
         ];
+
+        return $assigned
+            ? $policy + ['user_access' => true, 'token_users' => (object) $tokenUsers] + $this->userAccess($byOwner, $byGroup)
+            : $policy;
+    }
+
+    /**
+     * Which approved devices each active user may reach: the same rule as
+     * Device::scopeVisibleTo(), resolved from devices already loaded instead
+     * of one device query per user. A user missing here reaches nothing.
+     *
+     * @param  array<int, list<string>>  $byOwner  rustdesk ids by owner id
+     * @param  array<int, list<string>>  $byGroup  rustdesk ids by device group id
+     * @return array{all_access: list<string>, user_devices: object}
+     */
+    private function userAccess(array $byOwner, array $byGroup): array
+    {
+        $allAccess = [];
+        $userDevices = [];
+        $groupIds = User::accessibleDeviceGroupIdsByUser();
+
+        foreach (User::query()->where('is_active', true)->orderBy('id')->select(['id', 'is_admin', 'oidc_status'])->lazy() as $user) {
+            if ($user->isSsoPending()) {
+                continue;
+            }
+            if ($user->seesAllDevices()) {
+                $allAccess[] = (string) $user->id;
+
+                continue;
+            }
+            $ids = $byOwner[$user->id] ?? [];
+            foreach ($groupIds[$user->id] ?? [] as $groupId) {
+                $ids = array_merge($ids, $byGroup[$groupId] ?? []);
+            }
+            if ($ids !== []) {
+                $ids = array_values(array_unique($ids));
+                // One order for one answer, or the ETag would change with it.
+                sort($ids, SORT_STRING);
+                $userDevices[$user->id] = $ids;
+            }
+        }
+
+        return ['all_access' => $allAccess, 'user_devices' => (object) $userDevices];
     }
 
     /**
      * A ticket for the console's own web client, sent as the punch hole
      * token. hbbs checks the HMAC with the shared secret and lets the session
-     * start; the target is still checked. Empty when the link is off.
+     * start; the target is still checked, in assigned-only mode against this
+     * user's devices. Empty when the link is off.
      */
     public static function webTicket(User $user): string
     {
@@ -161,7 +234,7 @@ class ServerLink
     /**
      * Link state for Settings and diagnostics. `ok` is null when there is
      * nothing to enforce and no link, false when something needs the link and
-     * it is missing or stale.
+     * it is missing, stale, or to a server too old for assigned-only mode.
      *
      * @return array{configured: bool, last_pull_at: ?string, agent: ?string, fresh: bool, needed: bool, ok: ?bool, note: string}
      */
@@ -170,14 +243,18 @@ class ServerLink
         $pull = Cache::get(self::PULL_CACHE_KEY);
         $at = is_array($pull) && is_string($pull['at'] ?? null) ? $pull['at'] : null;
         $fresh = $at !== null && Carbon::parse($at)->gt(now()->subSeconds(self::STALE_SECONDS));
-        $needed = self::mode() === self::MODE_APPROVED
+        $mode = self::mode();
+        $needed = $mode !== self::MODE_OPEN
             || Device::query()->approved()->where('can_initiate', false)->exists();
         $configured = self::configured();
+        $unsupported = $mode === self::MODE_ASSIGNED && $fresh
+            && ! str_contains((string) ($pull['agent'] ?? ''), self::AGENT_USER_ACCESS);
 
         $noteCode = match (true) {
             ! $configured => 'not_configured',
             $at === null => 'never_fetched',
             ! $fresh => 'stale',
+            $unsupported => 'no_user_access',
             default => 'fresh',
         };
         $noteWhen = $at === null ? '' : Carbon::parse($at)->diffForHumans();
@@ -185,6 +262,7 @@ class ServerLink
             'not_configured' => 'Not configured. Approved-only mode and incoming-only devices are not enforced.',
             'never_fetched' => 'Configured, but the ID server has never fetched the policy.',
             'stale' => 'The ID server last fetched the policy '.$noteWhen.'.',
+            'no_user_access' => 'The ID server is too old for assigned devices only. It enforces approved devices only: every signed-in user can reach every approved device.',
             default => 'The ID server fetched the policy '.$noteWhen.'.',
         };
 
@@ -194,7 +272,7 @@ class ServerLink
             'agent' => is_array($pull) ? ($pull['agent'] ?? null) : null,
             'fresh' => $configured && $fresh,
             'needed' => $needed,
-            'ok' => $configured && $fresh ? true : ($needed ? false : null),
+            'ok' => $configured && $fresh && ! $unsupported ? true : ($needed ? false : null),
             'note' => $note,
             'note_code' => $noteCode,
             'note_when' => $noteWhen,

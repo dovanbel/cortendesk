@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Usuarios',
     'serverlink_note_fresh' => 'El servidor de IDs obtuvo la política :when.',
     'serverlink_note_never_fetched' => 'Configurado, pero el servidor de IDs nunca ha obtenido la política.',
+    'serverlink_note_no_user_access' => 'El servidor de IDs es demasiado antiguo para «Solo dispositivos asignados». Aplica solo dispositivos aprobados: cualquier usuario con sesión iniciada puede acceder a cualquier dispositivo aprobado.',
     'serverlink_note_not_configured' => 'No configurado. El modo de solo aprobados y los dispositivos de solo entrantes no se aplican.',
     'serverlink_note_stale' => 'El servidor de IDs obtuvo la política por última vez :when.',
     'strategy_choice_access_mode_custom' => 'Personalizado (usa los controles de abajo)',

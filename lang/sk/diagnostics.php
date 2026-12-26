@@ -23,6 +23,7 @@ return [
     'sanitized_json' => 'Bezpečný JSON',
     'scheduler' => 'Plánovač',
     'server_access_approved_only' => 'Prístup k serveru: iba schválené zariadenia.',
+    'server_access_assigned_only' => 'Prístup k serveru: iba priradené zariadenia.',
     'silent_24h' => 'Bez hlásenia viac ako 24 h',
     'smtp' => 'SMTP',
     'status_failed' => 'Zlyhalo',

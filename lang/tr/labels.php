@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Kullanıcılar',
     'serverlink_note_fresh' => 'ID sunucusu ilkeyi :when aldı.',
     'serverlink_note_never_fetched' => 'Yapılandırıldı ancak ID sunucusu ilkeyi henüz hiç almadı.',
+    'serverlink_note_no_user_access' => 'ID sunucusu "Yalnızca atanmış cihazlar" için çok eski. Yalnızca onaylı cihazlar kuralını uygular: giriş yapmış her kullanıcı her onaylı cihaza erişebilir.',
     'serverlink_note_not_configured' => 'Yapılandırılmadı. Yalnızca onaylı cihaz modu ve yalnızca gelen bağlantı kısıtlamaları uygulanmaz.',
     'serverlink_note_stale' => 'ID sunucusu ilkeyi en son :when aldı.',
     'strategy_choice_access_mode_custom' => 'Özel (aşağıdaki seçenekleri kullan)',

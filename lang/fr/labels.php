@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Utilisateurs',
     'serverlink_note_fresh' => 'Le serveur ID a récupéré la politique :when.',
     'serverlink_note_never_fetched' => 'Configuré, mais le serveur ID n’a jamais récupéré la politique.',
+    'serverlink_note_no_user_access' => 'Le serveur ID est trop ancien pour « Appareils attribués uniquement ». Il applique « Appareils approuvés uniquement » : tout utilisateur connecté peut joindre tout appareil approuvé.',
     'serverlink_note_not_configured' => 'Non configuré. Le mode « approuvés uniquement » et les appareils en entrée seule ne sont pas appliqués.',
     'serverlink_note_stale' => 'Le serveur ID a récupéré la politique pour la dernière fois :when.',
     'strategy_choice_access_mode_custom' => 'Personnalisé (utiliser les réglages ci-dessous)',

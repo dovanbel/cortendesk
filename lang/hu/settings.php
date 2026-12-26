@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => 'Jóváhagyás, amikor az eszköz felhasználója bejelentkezik',
     'approved_devices_only' => 'Csak jóváhagyott eszközök',
     'approved_devices_only_lets_signed' => 'Csak jóváhagyott eszközök: lehetővé teszi, hogy egy kijelentkezett kliens munkamenetet indítson, ha egy jóváhagyott eszköz ugyanarról az IP-ről regisztrált. Gyenge védelem: a közös nyilvános IP mögötti, vagy a forráscímet átíró proxy mögötti eszközök (Docker userland proxy, IPv6 portkiosztás, Docker Desktop) egymásnak adhatják ki magukat.',
+    'assigned_devices_only' => 'Csak hozzárendelt eszközök',
+    'assigned_devices_only_help' => 'Csak hozzárendelt eszközök: csak jóváhagyott eszközök, és minden bejelentkezett felhasználó csak a saját vagy eszközcsoporton keresztül kapott eszközeire indíthat munkamenetet. A rendszergazdák minden eszközt elérnek. A megosztási hivatkozások továbbra is működnek ahhoz az eszközhöz, amelyhez készültek. Kapcsolja ki a bejelentkezett eszközök automatikus jóváhagyását, különben egy felhasználó egy még függőben lévő eszköz tulajdonosává válhat.',
     'attempt_n_of_max_next' => ':n./:max. kísérlet · következő újrapróbálkozás',
     'attempt_n_of_max_retry' => ':n./:max. kísérlet · az újrapróbálkozás elmaradt, egy újabb esemény váltotta fel',
     'base_url_only_cortendesk_appends' => 'Csak az alap-URL. A CortenDesk hozzáfűzi:',

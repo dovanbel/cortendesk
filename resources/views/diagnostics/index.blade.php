@@ -23,7 +23,11 @@
             ['label' => __('diagnostics.scheduler'), 'ok' => $report['scheduler']['ok'], 'detail' => $report['scheduler']['ok'] ? __('diagnostics.heartbeat_is_fresh') : __('diagnostics.no_fresh_scheduler_heartbeat')],
             ['label' => __('diagnostics.id_server_link'), 'ok' => $report['server_link']['ok'], 'detail' => \App\Services\ServerLink::translatedNote($report['server_link'])
                 .($report['server_link']['agent'] ? ' ('.$report['server_link']['agent'].')' : '')
-                .($report['server_link']['mode'] === 'approved' ? ' '.__('diagnostics.server_access_approved_only') : '')],
+                .match ($report['server_link']['mode']) {
+                    \App\Services\ServerLink::MODE_APPROVED => ' '.__('diagnostics.server_access_approved_only'),
+                    \App\Services\ServerLink::MODE_ASSIGNED => ' '.__('diagnostics.server_access_assigned_only'),
+                    default => '',
+                }],
             ['label' => __('diagnostics.smtp'), 'ok' => $report['smtp']['configured'] ? $report['smtp']['healthy'] : null, 'detail' => \App\Support\Label::text($report['smtp']['note'])],
         ];
     @endphp

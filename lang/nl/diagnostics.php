@@ -23,6 +23,7 @@ return [
     'sanitized_json' => 'Opgeschoonde JSON',
     'scheduler' => 'Scheduler',
     'server_access_approved_only' => 'Servertoegang: alleen goedgekeurde apparaten.',
+    'server_access_assigned_only' => 'Servertoegang: alleen toegewezen apparaten.',
     'silent_24h' => 'Stil 24u+',
     'smtp' => 'SMTP',
     'status_failed' => 'Mislukt',

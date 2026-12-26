@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => 'Genehmigen, wenn sich der Benutzer des Geräts anmeldet',
     'approved_devices_only' => 'Nur genehmigte Geräte',
     'approved_devices_only_lets_signed' => 'Nur genehmigte Geräte: Erlaubt einem abgemeldeten Client, Sitzungen zu starten, wenn ein genehmigtes Gerät von derselben IP registriert wurde. Schwach: Geräte mit gemeinsamer öffentlicher IP oder hinter einem Proxy, der Quelladressen umschreibt (Docker-Userland-Proxy, IPv6-Portveröffentlichung, Docker Desktop), können sich als das jeweils andere Gerät ausgeben.',
+    'assigned_devices_only' => 'Nur zugewiesene Geräte',
+    'assigned_devices_only_help' => 'Nur zugewiesene Geräte: nur genehmigte Geräte, und jeder angemeldete Benutzer kann Sitzungen nur zu Geräten starten, die ihm gehören oder die er über eine Gerätegruppe erhält. Administratoren erreichen jedes Gerät. Freigabelinks funktionieren weiterhin für das Gerät, für das sie erstellt wurden. Schalten Sie die automatische Genehmigung angemeldeter Geräte aus, sonst kann ein Benutzer Eigentümer eines noch ausstehenden Geräts werden.',
     'attempt_n_of_max_next' => 'Versuch :n von :max · nächster Wiederholversuch',
     'attempt_n_of_max_retry' => 'Versuch :n von :max · Wiederholung verworfen, ein neueres Ereignis hat sie ersetzt',
     'base_url_only_cortendesk_appends' => 'Nur die Basis-URL. CortenDesk ergänzt',

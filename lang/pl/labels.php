@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Użytkownicy',
     'serverlink_note_fresh' => 'Serwer ID pobrał zasady :when.',
     'serverlink_note_never_fetched' => 'Skonfigurowano, ale serwer ID nigdy nie pobrał zasad.',
+    'serverlink_note_no_user_access' => 'Serwer ID jest za stary dla trybu „Tylko przypisane urządzenia”. Egzekwuje tylko zatwierdzone urządzenia: każdy zalogowany użytkownik może połączyć się z każdym zatwierdzonym urządzeniem.',
     'serverlink_note_not_configured' => 'Nie skonfigurowano. Tryb „tylko zatwierdzone” i urządzenia „tylko przychodzące” nie są wymuszane.',
     'serverlink_note_stale' => 'Serwer ID ostatnio pobrał zasady :when.',
     'strategy_choice_access_mode_custom' => 'Niestandardowy (użyj ustawień poniżej)',

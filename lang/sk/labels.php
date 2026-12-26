@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Používatelia',
     'serverlink_note_fresh' => 'Server ID načítal pravidlá :when.',
     'serverlink_note_never_fetched' => 'Nastavené, ale server ID pravidlá ešte nikdy nenačítal.',
+    'serverlink_note_no_user_access' => 'Server ID je príliš starý pre režim „Iba priradené zariadenia“. Vynucuje iba schválené zariadenia: každý prihlásený používateľ sa môže pripojiť ku každému schválenému zariadeniu.',
     'serverlink_note_not_configured' => 'Nenastavené. Režim iba schválených zariadení a obmedzenie na príjem spojení sa nevynucujú.',
     'serverlink_note_stale' => 'Server ID naposledy načítal pravidlá :when.',
     'strategy_choice_access_mode_custom' => 'Vlastné (použiť voľby nižšie)',

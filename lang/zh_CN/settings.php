@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => '设备用户登录时自动批准',
     'approved_devices_only' => '仅限已批准的设备',
     'approved_devices_only_lets_signed' => '仅限已批准的设备：当同一 IP 上有已批准的设备注册过时，允许未登录的客户端发起会话。此方式较弱：共用公网 IP 的设备，或位于会改写源地址的代理之后的设备（Docker 的 userland proxy、IPv6 端口发布、Docker Desktop），可能会被互相冒充。',
+    'assigned_devices_only' => '仅限已分配的设备',
+    'assigned_devices_only_help' => '仅限已分配的设备：仅限已批准的设备，且每个已登录用户只能向自己拥有的或通过设备组获得的设备发起会话。管理员可以访问所有设备。分享链接对其所属设备仍然有效。请关闭已登录设备的自动批准，否则用户可能成为仍待批准设备的所有者。',
     'attempt_n_of_max_next' => '第 :n/:max 次尝试 · 下次重试',
     'attempt_n_of_max_retry' => '第 :n/:max 次尝试 · 已放弃重试，已被更新的事件取代',
     'base_url_only_cortendesk_appends' => '只填写基础 URL。CortenDesk 会自动追加',

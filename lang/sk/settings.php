@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => 'Schváliť po prihlásení používateľa zariadenia',
     'approved_devices_only' => 'Iba schválené zariadenia',
     'approved_devices_only_lets_signed' => 'Iba schválené zariadenia: neprihlásený klient môže začať spojenie, ak sa z rovnakej IP prihlásilo schválené zariadenie. Slabá ochrana: zariadenia zdieľajúce verejnú IP alebo proxy prepisujúcu adresy sa môžu navzájom zastupovať.',
+    'assigned_devices_only' => 'Iba priradené zariadenia',
+    'assigned_devices_only_help' => 'Iba priradené zariadenia: iba schválené zariadenia a každý prihlásený používateľ môže začať spojenie iba so zariadeniami, ktoré vlastní alebo má cez skupinu zariadení. Správcovia majú prístup ku každému zariadeniu. Odkazy na zdieľanie naďalej fungujú pre zariadenie, pre ktoré boli vytvorené. Vypnite automatické schvaľovanie prihlásených zariadení, inak sa používateľ môže stať vlastníkom zariadenia, ktoré ešte čaká na schválenie.',
     'attempt_n_of_max_next' => 'Pokus :n z :max · ďalší pokus',
     'attempt_n_of_max_retry' => 'Pokus :n z :max · opakovanie zrušené, udalosť nahradila novšia',
     'base_url_only_cortendesk_appends' => 'Zadajte iba základnú URL. CortenDesk doplní /notify.',

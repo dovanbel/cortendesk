@@ -70,7 +70,7 @@ class SettingsPage extends Component
 
     public bool $serverIpMatch = false;
 
-    /** Who may use the ID server (issue #81): ServerLink::MODE_OPEN or MODE_APPROVED. */
+    /** Who may use the ID server (issue #81): one of ServerLink::MODES. */
     public string $serverAccessMode = ServerLink::MODE_OPEN;
 
     public bool $twoFactorRequired = false;
@@ -400,7 +400,7 @@ class SettingsPage extends Component
                 'clientUrlScheme' => 'nullable|string|max:64',
                 'logRetentionDays' => 'required|integer|min:0|max:3650',
                 'defaultDeviceGroupId' => 'required|integer|min:0',
-                'serverAccessMode' => 'required|in:'.ServerLink::MODE_OPEN.','.ServerLink::MODE_APPROVED,
+                'serverAccessMode' => 'required|in:'.implode(',', ServerLink::MODES),
                 'relayServers' => 'array',
                 'relayServers.*.address' => 'nullable|string|max:255',
                 'relayServers.*.geo' => 'nullable|string|max:64',

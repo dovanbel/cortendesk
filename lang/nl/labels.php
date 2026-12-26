@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Gebruikers',
     'serverlink_note_fresh' => 'De ID-server heeft het beleid :when opgehaald.',
     'serverlink_note_never_fetched' => 'Geconfigureerd, maar de ID-server heeft het beleid nog nooit opgehaald.',
+    'serverlink_note_no_user_access' => 'De ID-server is te oud voor "Alleen toegewezen apparaten". Hij dwingt alleen goedgekeurde apparaten af: elke ingelogde gebruiker kan elk goedgekeurd apparaat bereiken.',
     'serverlink_note_not_configured' => 'Niet geconfigureerd. De modus ‘alleen goedgekeurd’ en apparaten die alleen inkomend zijn, worden niet afgedwongen.',
     'serverlink_note_stale' => 'De ID-server heeft het beleid voor het laatst :when opgehaald.',
     'strategy_choice_access_mode_custom' => 'Aangepast (gebruik de opties hieronder)',

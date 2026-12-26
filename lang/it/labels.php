@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Utenti',
     'serverlink_note_fresh' => 'L\'ID server ha recuperato la policy :when.',
     'serverlink_note_never_fetched' => 'Configurato, ma l\'ID server non ha mai recuperato la policy.',
+    'serverlink_note_no_user_access' => 'L\'ID server è troppo vecchio per "Solo dispositivi assegnati". Applica solo dispositivi approvati: ogni utente che ha effettuato l\'accesso può raggiungere ogni dispositivo approvato.',
     'serverlink_note_not_configured' => 'Non configurato. La modalità solo approvati e i dispositivi solo in entrata non vengono applicati.',
     'serverlink_note_stale' => 'L\'ID server ha recuperato la policy l\'ultima volta :when.',
     'strategy_choice_access_mode_custom' => 'Personalizzato (usa i controlli qui sotto)',

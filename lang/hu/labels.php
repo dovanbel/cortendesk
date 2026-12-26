@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Felhasználók',
     'serverlink_note_fresh' => 'Az ID-kiszolgáló :when kérte le a szabályzatot.',
     'serverlink_note_never_fetched' => 'Beállítva, de az ID-kiszolgáló még soha nem kérte le a szabályzatot.',
+    'serverlink_note_no_user_access' => 'Az ID-kiszolgáló túl régi a „Csak hozzárendelt eszközök” módhoz. Csak a jóváhagyott eszközöket ellenőrzi: minden bejelentkezett felhasználó minden jóváhagyott eszközt elérhet.',
     'serverlink_note_not_configured' => 'Nincs beállítva. A csak jóváhagyott eszközök módja és a csak bejövő eszközök nincsenek kikényszerítve.',
     'serverlink_note_stale' => 'Az ID-kiszolgáló utoljára :when kérte le a szabályzatot.',
     'strategy_choice_access_mode_custom' => 'Egyéni (az alábbi vezérlők szerint)',

@@ -23,6 +23,7 @@ return [
     'sanitized_json' => 'JSON без конфіденційних даних',
     'scheduler' => 'Планувальник',
     'server_access_approved_only' => 'Доступ до сервера: лише схвалені пристрої.',
+    'server_access_assigned_only' => 'Доступ до сервера: лише призначені пристрої.',
     'silent_24h' => 'Немає активності понад 24 год',
     'smtp' => 'SMTP',
     'status_failed' => 'Помилка',

@@ -157,6 +157,7 @@ return [
     'resource_user' => 'Users',
     'serverlink_note_fresh' => 'The ID server fetched the policy :when.',
     'serverlink_note_never_fetched' => 'Configured, but the ID server has never fetched the policy.',
+    'serverlink_note_no_user_access' => 'The ID server is too old for assigned devices only. It enforces approved devices only: every signed-in user can reach every approved device.',
     'serverlink_note_not_configured' => 'Not configured. Approved-only mode and incoming-only devices are not enforced.',
     'serverlink_note_stale' => 'The ID server last fetched the policy :when.',
     'strategy_choice_access_mode_custom' => 'Custom (use the controls below)',

@@ -157,6 +157,7 @@ return [
     'resource_user' => '用户',
     'serverlink_note_fresh' => 'ID 服务器于:when获取了策略。',
     'serverlink_note_never_fetched' => '已配置，但 ID 服务器从未获取过策略。',
+    'serverlink_note_no_user_access' => 'ID 服务器版本过旧，不支持“仅限已分配的设备”。它只执行“仅限已批准的设备”：任何已登录用户都可以访问任何已批准的设备。',
     'serverlink_note_not_configured' => '未配置。“仅限已批准设备”模式和仅被控设备不会被强制执行。',
     'serverlink_note_stale' => 'ID 服务器上次获取策略是在:when。',
     'strategy_choice_access_mode_custom' => '自定义（使用下方选项）',

@@ -342,17 +342,48 @@ class User extends Authenticatable
      */
     public function accessibleDeviceGroupIds(): array
     {
-        $direct = $this->deviceGroups()->pluck('device_groups.id');
+        return self::accessibleDeviceGroupIdsByUser($this->id)[$this->id] ?? [];
+    }
+
+    /**
+     * accessibleDeviceGroupIds() for every user at once, or for one: the policy
+     * the ID server fetches every few seconds needs them all, and asking per
+     * user would cost several queries each. Users with no group are absent.
+     *
+     * @return array<int, list<int>> device-group ids by user id
+     */
+    public static function accessibleDeviceGroupIdsByUser(?int $userId = null): array
+    {
+        $direct = DB::table('device_group_user')
+            ->when($userId !== null, fn ($q) => $q->where('user_id', $userId))
+            ->select(['user_id', 'device_group_id']);
 
         $viaGroups = DB::table('device_group_user_group')
             ->join('user_group_user', 'user_group_user.user_group_id', '=', 'device_group_user_group.user_group_id')
-            ->where('user_group_user.user_id', $this->id)
-            ->pluck('device_group_user_group.device_group_id');
+            ->when($userId !== null, fn ($q) => $q->where('user_group_user.user_id', $userId))
+            ->select(['user_group_user.user_id', 'device_group_user_group.device_group_id']);
 
-        $viaAccess = $this->groupAccessTargetIds(GroupAccess::TARGET_DEVICE_GROUP);
+        $viaUserAccess = DB::table('group_accesses')
+            ->where('target_type', GroupAccess::TARGET_DEVICE_GROUP)
+            ->where('accessor_type', GroupAccess::ACCESSOR_USER)
+            ->when($userId !== null, fn ($q) => $q->where('accessor_id', $userId))
+            ->select(['accessor_id as user_id', 'target_id as device_group_id']);
 
-        return $direct->merge($viaGroups)->merge($viaAccess)
-            ->map(fn ($id) => (int) $id)->unique()->values()->all();
+        $viaGroupAccess = DB::table('group_accesses')
+            ->join('user_group_user', 'user_group_user.user_group_id', '=', 'group_accesses.accessor_id')
+            ->where('target_type', GroupAccess::TARGET_DEVICE_GROUP)
+            ->where('accessor_type', GroupAccess::ACCESSOR_USER_GROUP)
+            ->when($userId !== null, fn ($q) => $q->where('user_group_user.user_id', $userId))
+            ->select(['user_group_user.user_id', 'group_accesses.target_id as device_group_id']);
+
+        $ids = [];
+        foreach ([$direct, $viaGroups, $viaUserAccess, $viaGroupAccess] as $query) {
+            foreach ($query->get() as $row) {
+                $ids[(int) $row->user_id][(int) $row->device_group_id] = true;
+            }
+        }
+
+        return array_map(array_keys(...), $ids);
     }
 
     /**

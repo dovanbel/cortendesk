@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => 'Zatwierdzaj, gdy użytkownik urządzenia się zaloguje',
     'approved_devices_only' => 'Tylko zatwierdzone urządzenia',
     'approved_devices_only_lets_signed' => 'Tylko zatwierdzone urządzenia: pozwala niezalogowanemu klientowi rozpoczynać sesje, gdy z tego samego IP zarejestrowało się zatwierdzone urządzenie. Słabe zabezpieczenie: urządzenia ze wspólnym publicznym IP lub za proxy, które przepisuje adresy źródłowe (proxy userland Dockera, publikowanie portów IPv6, Docker Desktop), mogą podszywać się pod siebie nawzajem.',
+    'assigned_devices_only' => 'Tylko przypisane urządzenia',
+    'assigned_devices_only_help' => 'Tylko przypisane urządzenia: tylko zatwierdzone urządzenia, a każdy zalogowany użytkownik może rozpoczynać sesje tylko z urządzeniami, których jest właścicielem lub które ma przez grupę urządzeń. Administratorzy mają dostęp do każdego urządzenia. Linki udostępniania nadal działają dla urządzenia, dla którego je utworzono. Wyłącz automatyczne zatwierdzanie zalogowanych urządzeń, w przeciwnym razie użytkownik może zostać właścicielem urządzenia, które wciąż oczekuje.',
     'attempt_n_of_max_next' => 'Próba :n z :max · następna próba',
     'attempt_n_of_max_retry' => 'Próba :n z :max · ponowienie anulowane, zastąpiło je nowsze zdarzenie',
     'base_url_only_cortendesk_appends' => 'Tylko bazowy URL. CortenDesk dołącza',

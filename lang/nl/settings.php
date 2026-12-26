@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => 'Goedkeuren wanneer de gebruiker van het apparaat inlogt',
     'approved_devices_only' => 'Alleen goedgekeurde apparaten',
     'approved_devices_only_lets_signed' => 'Alleen goedgekeurde apparaten: laat een niet-ingelogde client sessies starten wanneer een goedgekeurd apparaat zich vanaf hetzelfde IP-adres heeft geregistreerd. Zwak: apparaten die een publiek IP-adres delen, of achter een proxy zitten die bronadressen herschrijft (de userland-proxy van Docker, IPv6-poortpublicatie, Docker Desktop), kunnen voor elkaar doorgaan.',
+    'assigned_devices_only' => 'Alleen toegewezen apparaten',
+    'assigned_devices_only_help' => 'Alleen toegewezen apparaten: alleen goedgekeurde apparaten, en elke ingelogde gebruiker kan alleen sessies starten naar apparaten die van hem zijn of die hij via een apparaatgroep heeft. Beheerders kunnen elk apparaat bereiken. Deellinks blijven werken voor het apparaat waarvoor ze zijn gemaakt. Schakel automatische goedkeuring van ingelogde apparaten uit, anders kan een gebruiker eigenaar worden van een apparaat dat nog in afwachting is.',
     'attempt_n_of_max_next' => 'Poging :n van :max · volgende poging',
     'attempt_n_of_max_retry' => 'Poging :n van :max · nieuwe poging vervallen, een nieuwere gebeurtenis heeft deze vervangen',
     'base_url_only_cortendesk_appends' => 'Alleen de basis-URL. CortenDesk voegt automatisch toe:',

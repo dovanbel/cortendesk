@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => 'Approve when the device\'s user signs in',
     'approved_devices_only' => 'Approved devices only',
     'approved_devices_only_lets_signed' => 'Approved devices only: lets a signed-out client start sessions when an approved device registered from the same IP. Weak: devices sharing a public IP, or behind a proxy that rewrites source addresses (Docker\'s userland proxy, IPv6 port publishing, Docker Desktop), can pass as each other.',
+    'assigned_devices_only' => 'Assigned devices only',
+    'assigned_devices_only_help' => 'Assigned devices only: approved devices only, and each signed-in user can start sessions only to devices they own or have through a device group. Administrators can reach every device. Share links keep working for the device they were made for. Leave "Approve when the device\'s user signs in" off, or a user can become the owner of a device that is still pending.',
     'attempt_n_of_max_next' => 'Attempt :n of :max · next retry',
     'attempt_n_of_max_retry' => 'Attempt :n of :max · retry dropped, a newer event replaced it',
     'base_url_only_cortendesk_appends' => 'Base URL only. CortenDesk appends',

@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => 'Aprovar quando o usuário do dispositivo fizer login',
     'approved_devices_only' => 'Somente dispositivos aprovados',
     'approved_devices_only_lets_signed' => 'Somente dispositivos aprovados: permite que um cliente sem login inicie sessões quando um dispositivo aprovado se registrou a partir do mesmo IP. Fraco: dispositivos que compartilham um IP público, ou atrás de um proxy que reescreve os endereços de origem (o userland proxy do Docker, publicação de portas IPv6, Docker Desktop), podem se passar uns pelos outros.',
+    'assigned_devices_only' => 'Somente dispositivos atribuídos',
+    'assigned_devices_only_help' => 'Somente dispositivos atribuídos: somente dispositivos aprovados, e cada usuário com login só pode iniciar sessões em dispositivos que possui ou que tem por meio de um grupo de dispositivos. Administradores podem acessar todos os dispositivos. Links de compartilhamento continuam funcionando para o dispositivo para o qual foram criados. Desative a aprovação automática de dispositivos com login; caso contrário, um usuário pode se tornar proprietário de um dispositivo ainda pendente.',
     'attempt_n_of_max_next' => 'Tentativa :n de :max · próxima tentativa',
     'attempt_n_of_max_retry' => 'Tentativa :n de :max · nova tentativa descartada, um evento mais recente a substituiu',
     'base_url_only_cortendesk_appends' => 'Somente a URL base. O CortenDesk adiciona',

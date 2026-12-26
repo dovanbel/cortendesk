@@ -23,6 +23,7 @@ return [
     'sanitized_json' => '脱敏 JSON',
     'scheduler' => '调度器',
     'server_access_approved_only' => '服务器访问：仅限已批准的设备。',
+    'server_access_assigned_only' => '服务器访问：仅限已分配的设备。',
     'silent_24h' => '24 小时以上无响应',
     'smtp' => 'SMTP',
     'status_failed' => '失败',

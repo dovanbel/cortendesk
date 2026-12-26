@@ -23,6 +23,7 @@ return [
     'sanitized_json' => 'JSON sanitizado',
     'scheduler' => 'Agendador',
     'server_access_approved_only' => 'Acesso ao servidor: somente dispositivos aprovados.',
+    'server_access_assigned_only' => 'Acesso ao servidor: somente dispositivos atribuídos.',
     'silent_24h' => 'Sem contato 24h+',
     'smtp' => 'SMTP',
     'status_failed' => 'Falhou',

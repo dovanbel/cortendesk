@@ -23,6 +23,7 @@ return [
     'sanitized_json' => 'Очищенный JSON',
     'scheduler' => 'Планировщик',
     'server_access_approved_only' => 'Доступ к серверу: только одобренные устройства.',
+    'server_access_assigned_only' => 'Доступ к серверу: только назначенные устройства.',
     'silent_24h' => 'Молчат 24 ч+',
     'smtp' => 'SMTP',
     'status_failed' => 'Ошибка',

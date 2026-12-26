@@ -180,9 +180,11 @@
                                             wire:model="serverAccessMode" style="max-width: 320px;">
                                         <option value="{{ \App\Services\ServerLink::MODE_OPEN }}">{{ __('settings.open_any_device_with_key') }}</option>
                                         <option value="{{ \App\Services\ServerLink::MODE_APPROVED }}">{{ __('settings.approved_devices_only') }}</option>
+                                        <option value="{{ \App\Services\ServerLink::MODE_ASSIGNED }}">{{ __('settings.assigned_devices_only') }}</option>
                                     </select>
                                     @error('serverAccessMode') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                     <div class="form-text">{{ __('settings.enforced_by_id_server_with') }}</div>
+                                    <div class="form-text">{{ __('settings.assigned_devices_only_help') }}</div>
                                     <div class="form-check form-switch mt-2">
                                         <input class="form-check-input" type="checkbox" role="switch" id="serverIpMatch" wire:model="serverIpMatch">
                                         <label class="form-check-label" for="serverIpMatch">{{ __('settings.identify_signed_out_devices_by') }}</label>
@@ -191,7 +193,7 @@
                                     @php $linkTone = $serverLink['ok'] === true ? 'text-success' : ($serverLink['ok'] === false ? 'text-danger' : 'text-muted'); @endphp
                                     <div class="form-text {{ $linkTone }}" id="server-link-status">
                                         <i class="{{ $serverLink['ok'] === false ? 'ri-error-warning-line' : 'ri-link' }} me-1"></i>{{ __('settings.id_server_link_note', ['note' => \App\Services\ServerLink::translatedNote($serverLink)]) }}
-                                        @if ($serverLink['ok'] === false) {{ __('settings.needs_cortendesk_server_1_1') }} @endif
+                                        @if ($serverLink['ok'] === false && $serverLink['note_code'] !== 'no_user_access') {{ __('settings.needs_cortendesk_server_1_1') }} @endif
                                     </div>
                                 </div>
                                 <button type="submit" class="btn btn-primary" @disabled(! $canManageSettings)><i class="ri-save-line me-1"></i>{{ __('settings.save_settings') }}</button>

@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => 'Approuver quand l’utilisateur de l’appareil se connecte',
     'approved_devices_only' => 'Appareils approuvés uniquement',
     'approved_devices_only_lets_signed' => 'Appareils approuvés uniquement : permet à un client non connecté de démarrer des sessions si un appareil approuvé s’est enregistré depuis la même IP. Faible : des appareils partageant une IP publique, ou derrière un proxy qui réécrit les adresses source (proxy userland de Docker, publication de ports IPv6, Docker Desktop), peuvent se faire passer les uns pour les autres.',
+    'assigned_devices_only' => 'Appareils attribués uniquement',
+    'assigned_devices_only_help' => 'Appareils attribués uniquement : appareils approuvés uniquement, et chaque utilisateur connecté ne peut démarrer des sessions que vers les appareils qui lui appartiennent ou auxquels il a accès par un groupe d’appareils. Les administrateurs peuvent joindre tous les appareils. Les liens de partage continuent de fonctionner pour l’appareil pour lequel ils ont été créés. Désactivez l’approbation automatique des appareils connectés, sinon un utilisateur peut devenir propriétaire d’un appareil encore en attente.',
     'attempt_n_of_max_next' => 'Tentative :n sur :max · prochain essai',
     'attempt_n_of_max_retry' => 'Tentative :n sur :max · nouvel essai abandonné, remplacé par un événement plus récent',
     'base_url_only_cortendesk_appends' => 'URL de base uniquement. CortenDesk ajoute',

@@ -23,6 +23,8 @@ return [
     'approve_when_devices_user_signs' => 'Cihazın kullanıcısı giriş yaptığında onayla',
     'approved_devices_only' => 'Yalnızca onaylı cihazlar',
     'approved_devices_only_lets_signed' => 'Yalnızca onaylı cihazlar: aynı IP’den kayıtlı onaylı bir cihaz varsa giriş yapmamış istemcinin oturum başlatmasına izin verir. Güvenliği zayıftır: ortak genel IP kullanan veya kaynak adresini değiştiren bir proxy arkasındaki cihazlar (Docker userland proxy, IPv6 bağlantı noktası yayımlama, Docker Desktop) birbirinin yerine geçebilir.',
+    'assigned_devices_only' => 'Yalnızca atanmış cihazlar',
+    'assigned_devices_only_help' => 'Yalnızca atanmış cihazlar: yalnızca onaylı cihazlar ve giriş yapmış her kullanıcı yalnızca sahibi olduğu veya bir cihaz grubu üzerinden eriştiği cihazlara oturum başlatabilir. Yöneticiler tüm cihazlara erişebilir. Paylaşım bağlantıları, oluşturuldukları cihaz için çalışmaya devam eder. Giriş yapmış cihazların otomatik onayını kapatın; aksi halde bir kullanıcı hâlâ bekleyen bir cihazın sahibi olabilir.',
     'attempt_n_of_max_next' => 'Deneme :n/:max · sonraki deneme',
     'attempt_n_of_max_retry' => 'Deneme :n/:max · daha yeni bir olayın yerini alması nedeniyle yeniden deneme iptal edildi',
     'base_url_only_cortendesk_appends' => 'Yalnızca temel URL. CortenDesk şunu ekler:',
