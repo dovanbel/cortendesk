@@ -35,6 +35,13 @@ trait EditsDevices
     /** Off = incoming only (issue #82). */
     public bool $formCanInitiate = true;
 
+    /** Write-only: blank keeps the stored RustDesk password. */
+    public string $formPassword = '';
+
+    public bool $formPasswordSet = false;
+
+    public bool $formPasswordClear = false;
+
     /** Load a device the current user is allowed to see, or fail. */
     private function scopedDevice(int $id): Device
     {
@@ -54,6 +61,8 @@ trait EditsDevices
         $this->formGroupId = (int) $device->device_group_id;
         $this->formUserId = (int) $device->user_id;
         $this->formCanInitiate = ! $device->isIncomingOnly();
+        $this->reset('formPassword', 'formPasswordClear');
+        $this->formPasswordSet = $device->connect_password_enc !== null;
         // Only admins may see or set strategies; for everyone else the field
         // stays 0 and save() ignores it, so it cannot be posted from a form
         // that never rendered it.
@@ -74,6 +83,7 @@ trait EditsDevices
             'formUserId' => 'integer',
             'formStrategyId' => 'integer',
             'formCanInitiate' => 'boolean',
+            'formPassword' => 'nullable|string|max:255',
         ], [], [
             'formRustdeskId' => __('common.rustdesk_id'),
             'formAlias' => __('common.alias'),
@@ -82,6 +92,7 @@ trait EditsDevices
             'formUserId' => __('devices.owner'),
             'formStrategyId' => __('devices.strategy'),
             'formCanInitiate' => __('devices.can_start_sessions'),
+            'formPassword' => __('devices.connect_password'),
         ]);
 
         // The select only lists groups this user may reach, but the value is
@@ -118,11 +129,12 @@ trait EditsDevices
 
                 return;
             }
-            Device::create($attributes + [
+            $device = Device::create($attributes + [
                 'rustdesk_id' => $data['formRustdeskId'],
                 'uuid' => '',
             ]);
             ConsoleAudit::record('device.create', 'Created device '.$data['formRustdeskId'], 'device', $data['formRustdeskId']);
+            $this->savePassword($device);
         } else {
             $device = $this->scopedDevice((int) $this->editingId);
             $device->update($attributes);
@@ -137,9 +149,23 @@ trait EditsDevices
             }
 
             $this->saveStrategyAssignment($device, (int) $data['formStrategyId']);
+            $this->savePassword($device);
         }
 
-        $this->editingId = null;
+        $this->closeModal();
+    }
+
+    /** Set, keep (left blank) or remove the RustDesk password handed to the owner. */
+    private function savePassword(Device $device): void
+    {
+        if ($this->formPassword === '' && ! $this->formPasswordClear) {
+            return;
+        }
+
+        $done = $device->setConnectPassword($this->formPasswordClear ? null : $this->formPassword);
+        if ($done !== '') {
+            ConsoleAudit::record('device.password', 'Device '.$device->rustdesk_id.': '.$done, 'device', $device->rustdesk_id);
+        }
     }
 
     /**
@@ -179,6 +205,7 @@ trait EditsDevices
     public function closeModal(): void
     {
         $this->editingId = null;
+        $this->reset('formPassword', 'formPasswordSet', 'formPasswordClear');
     }
 
     /** Device groups this actor may see and therefore may choose. */

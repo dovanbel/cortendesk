@@ -24,6 +24,7 @@ return [
     'entries' => 'Kayıtlar',
     'entries_are_machines_user_keeps' => 'Kayıtlar, kullanıcının elinin altında tuttuğu makinelerdir; doğrudan RustDesk istemcisiyle eşitlenir.',
     'everyone' => 'Herkes',
+    'my_devices' => 'Cihazlarım',
     'new_shared' => 'Yeni paylaşılan defter',
     'new_shared_address_book' => 'Yeni paylaşılan adres defteri',
     'no_entries_in_this_address' => 'Bu adres defterinde kayıt yok.',

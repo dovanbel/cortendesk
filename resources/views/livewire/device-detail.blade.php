@@ -507,6 +507,7 @@
                                     @else — @endif
                                 </dd>
                             </div>
+                            <div class="rd-def"><dt>{{ __('devices.connect_password') }}</dt><dd>{{ $device->connect_password_enc !== null ? __('devices.connect_password_stored') : '—' }}</dd></div>
                             <div class="rd-def"><dt>{{ __('devices.strategy') }}</dt><dd>{{ $device->resolvedStrategy?->name ?: '—' }}</dd></div>
                         </dl>
                     </div>

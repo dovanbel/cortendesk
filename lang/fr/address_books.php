@@ -24,6 +24,7 @@ return [
     'entries' => 'Entrées',
     'entries_are_machines_user_keeps' => 'Les entrées sont les machines qu’un utilisateur garde sous la main : elles se synchronisent directement dans le client RustDesk.',
     'everyone' => 'Tout le monde',
+    'my_devices' => 'Mes appareils',
     'new_shared' => 'Nouveau partagé',
     'new_shared_address_book' => 'Nouveau carnet d’adresses partagé',
     'no_entries_in_this_address' => 'Aucune entrée dans ce carnet d’adresses.',

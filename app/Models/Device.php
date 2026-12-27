@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Crypt;
 
 class Device extends Model
 {
@@ -60,6 +62,9 @@ class Device extends Model
         'can_initiate',
     ];
 
+    /** Written through setConnectPassword() only, and never part of an answer. */
+    protected $hidden = ['connect_password_enc'];
+
     protected function casts(): array
     {
         return [
@@ -98,6 +103,38 @@ class Device extends Model
     public function group(): BelongsTo
     {
         return $this->belongsTo(DeviceGroup::class, 'device_group_id');
+    }
+
+    /**
+     * The RustDesk password set on the device itself, stored so its owner is
+     * not asked for it (App\Services\AssignedDevicesBook). Null when there is
+     * none, or it is unreadable (rotated APP_KEY).
+     */
+    public function connectPassword(): ?string
+    {
+        if ($this->connect_password_enc === null) {
+            return null;
+        }
+
+        try {
+            return Crypt::decryptString($this->connect_password_enc);
+        } catch (DecryptException) {
+            return null;
+        }
+    }
+
+    /** Store the password, or remove it with null or "". Returns what happened, for the audit log. */
+    public function setConnectPassword(?string $password): string
+    {
+        $had = $this->connect_password_enc !== null;
+        $this->connect_password_enc = (string) $password === '' ? null : Crypt::encryptString($password);
+        $this->save();
+
+        return match (true) {
+            $this->connect_password_enc !== null => $had ? 'RustDesk password changed' : 'RustDesk password set',
+            $had => 'RustDesk password removed',
+            default => '',
+        };
     }
 
     /** The strategy currently in force for this device (cached resolution). */

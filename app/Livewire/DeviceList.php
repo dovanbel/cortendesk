@@ -566,7 +566,7 @@ class DeviceList extends Component
     {
         $this->authorizeConsole('device', 'rw');
 
-        $this->reset('formRustdeskId', 'formAlias', 'formNote', 'formGroupId', 'formUserId', 'formStrategyId');
+        $this->reset('formRustdeskId', 'formAlias', 'formNote', 'formGroupId', 'formUserId', 'formStrategyId', 'formPassword', 'formPasswordSet', 'formPasswordClear');
         $this->formCanInitiate = ! DeviceEnrollment::newDevicesIncomingOnly();
         $this->editingId = 0;
     }

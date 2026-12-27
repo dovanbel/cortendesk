@@ -49,6 +49,7 @@ return [
     'audit_action_device_export' => 'Пристрої експортовано',
     'audit_action_device_group_move' => 'Пристрої переміщено до групи',
     'audit_action_device_initiate' => 'Дозвіл на початок сеансу змінено',
+    'audit_action_device_password' => 'Пароль пристрою змінено',
     'audit_action_device_reject' => 'Пристрій відхилено',
     'audit_action_device_release_id' => 'ID звільнено на ID-сервері',
     'audit_action_device_restore' => 'Пристрій відновлено',

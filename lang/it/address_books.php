@@ -24,6 +24,7 @@ return [
     'entries' => 'Voci',
     'entries_are_machines_user_keeps' => 'Le voci sono i computer che un utente tiene a portata di mano: si sincronizzano direttamente nel client RustDesk.',
     'everyone' => 'Tutti',
+    'my_devices' => 'I miei dispositivi',
     'new_shared' => 'Nuova condivisa',
     'new_shared_address_book' => 'Nuova rubrica condivisa',
     'no_entries_in_this_address' => 'Nessuna voce in questa rubrica.',

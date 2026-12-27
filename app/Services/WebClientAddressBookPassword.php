@@ -33,7 +33,8 @@ class WebClientAddressBookPassword
     }
 
     /**
-     * The entry whose password $user may use for $peerId, or null. A shared
+     * The entry whose password $user may use for $peerId, or null. The
+     * password stored for a device assigned to them comes first. A shared
      * book's escrowed password wins over the user's own personal-book hash:
      * it is the one an administrator keeps current. Among several shared
      * books, the oldest entry wins, so the choice is stable; an entry's own
@@ -45,6 +46,10 @@ class WebClientAddressBookPassword
     {
         if ($peerId === '') {
             return null;
+        }
+
+        if ($assigned = AssignedDevicesBook::entryFor($user, $peerId)) {
+            return $assigned;
         }
 
         $groupIds = null;

@@ -49,6 +49,7 @@ return [
     'audit_action_device_export' => 'Dispositivi esportati',
     'audit_action_device_group_move' => 'Dispositivi spostati in un gruppo',
     'audit_action_device_initiate' => 'Permesso di avvio sessioni modificato',
+    'audit_action_device_password' => 'Password del dispositivo modificata',
     'audit_action_device_reject' => 'Dispositivo rifiutato',
     'audit_action_device_release_id' => 'ID liberato sul server ID',
     'audit_action_device_restore' => 'Dispositivo ripristinato',

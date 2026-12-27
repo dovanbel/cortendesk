@@ -47,6 +47,21 @@
                             </div>
                         </div>
                         <div class="mb-3">
+                            <label class="form-label" for="dl-password">{{ __('devices.connect_password') }} <span class="text-muted">{{ __('address_books.optional') }}</span></label>
+                            <input type="password" id="dl-password" class="form-control @error('formPassword') is-invalid @enderror"
+                                   wire:model="formPassword" autocomplete="new-password"
+                                   placeholder="{{ $formPasswordSet ? __('address_books.default_password_set_placeholder') : '' }}"
+                                   @disabled($formPasswordClear)>
+                            @error('formPassword') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            <div class="form-text">{{ __('devices.connect_password_help', ['book' => __('address_books.my_devices')]) }}</div>
+                            @if ($formPasswordSet)
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="dl-password-clear" wire:model.live="formPasswordClear">
+                                    <label class="form-check-label" for="dl-password-clear">{{ __('devices.connect_password_remove') }}</label>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="mb-3">
                             <label class="form-label">{{ __('common.note') }}</label>
                             <textarea class="form-control" rows="2" wire:model="formNote" maxlength="500"></textarea>
                         </div>

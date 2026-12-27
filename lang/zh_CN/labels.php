@@ -49,6 +49,7 @@ return [
     'audit_action_device_export' => '设备已导出',
     'audit_action_device_group_move' => '设备已移动到组',
     'audit_action_device_initiate' => '发起会话权限已更改',
+    'audit_action_device_password' => '设备密码已更改',
     'audit_action_device_reject' => '设备已拒绝',
     'audit_action_device_release_id' => '已在 ID 服务器上释放 ID',
     'audit_action_device_restore' => '设备已恢复',

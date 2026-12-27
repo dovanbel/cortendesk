@@ -24,6 +24,7 @@ return [
     'entries' => 'Items',
     'entries_are_machines_user_keeps' => 'Items zijn de machines die een gebruiker bij de hand houdt — ze worden direct gesynchroniseerd naar de RustDesk-client.',
     'everyone' => 'Iedereen',
+    'my_devices' => 'Mijn apparaten',
     'new_shared' => 'Nieuw gedeeld',
     'new_shared_address_book' => 'Nieuw gedeeld adresboek',
     'no_entries_in_this_address' => 'Geen items in dit adresboek.',

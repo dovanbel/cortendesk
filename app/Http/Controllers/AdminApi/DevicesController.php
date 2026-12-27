@@ -166,6 +166,23 @@ class DevicesController extends AdminApiController
     }
 
     /**
+     * PUT /api/v1/devices/{device}/password — store the RustDesk password set
+     * on the device, so its owner is not asked for it; null or "" removes it.
+     * Write-only: answers say only whether there is one (has_password).
+     */
+    public function password(Request $request, Device $device): JsonResponse
+    {
+        $data = $request->validate(['password' => 'present|nullable|string|max:255']);
+
+        $done = $device->setConnectPassword($data['password']);
+        if ($done !== '') {
+            ConsoleAudit::record('device.password', 'Device '.$device->rustdesk_id.': '.$done.' (API)', 'device', $device->rustdesk_id);
+        }
+
+        return $this->ok($this->serialize($device->load(['user', 'group'])), 'Password saved.');
+    }
+
+    /**
      * possible_duplicates (issue #91) lists the RustDesk IDs this device looks
      * like among approved devices. Tokens are fleet-wide, so no viewer scope.
      */
@@ -186,6 +203,7 @@ class DevicesController extends AdminApiController
             'version' => $device->version,
             'username' => $device->username,
             'note' => $device->note,
+            'has_password' => $device->connect_password_enc !== null,
             'status' => $device->trashed() ? 'disabled' : ($device->isPending() ? 'pending' : 'active'),
             'online' => $device->isOnline(),
             'last_online_at' => $device->last_online_at?->toIso8601String(),

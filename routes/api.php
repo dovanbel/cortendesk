@@ -139,6 +139,7 @@ Route::middleware(['auth:api-token', 'throttle:120,1,admin-api'])
         Route::post('/devices/{device}/enable', [DevicesController::class, 'enable'])->withTrashed()->middleware('api-token-can:device,rw');
         Route::post('/devices/{device}/disable', [DevicesController::class, 'disable'])->middleware('api-token-can:device,rw');
         Route::post('/devices/{device}/assign', [DevicesController::class, 'assign'])->middleware('api-token-can:device,rw');
+        Route::put('/devices/{device}/password', [DevicesController::class, 'password'])->middleware('api-token-can:device,rw');
         Route::delete('/devices/{device}', [DevicesController::class, 'destroy'])->withTrashed()->middleware('api-token-can:device,rw');
 
         // User groups --------------------------------------------------------

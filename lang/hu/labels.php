@@ -49,6 +49,7 @@ return [
     'audit_action_device_export' => 'Eszközök exportálva',
     'audit_action_device_group_move' => 'Eszközök csoportba áthelyezve',
     'audit_action_device_initiate' => 'Munkamenet-indítási jog módosítva',
+    'audit_action_device_password' => 'Eszköz jelszava módosítva',
     'audit_action_device_reject' => 'Eszköz elutasítva',
     'audit_action_device_release_id' => 'Azonosító felszabadítva az azonosítószerveren',
     'audit_action_device_restore' => 'Eszköz visszaállítva',

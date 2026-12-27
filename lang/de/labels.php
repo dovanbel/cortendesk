@@ -49,6 +49,7 @@ return [
     'audit_action_device_export' => 'Geräte exportiert',
     'audit_action_device_group_move' => 'Geräte in eine Gruppe verschoben',
     'audit_action_device_initiate' => 'Berechtigung zum Sitzungsstart geändert',
+    'audit_action_device_password' => 'Gerätepasswort geändert',
     'audit_action_device_reject' => 'Gerät abgelehnt',
     'audit_action_device_release_id' => 'ID auf dem ID-Server freigegeben',
     'audit_action_device_restore' => 'Gerät wiederhergestellt',

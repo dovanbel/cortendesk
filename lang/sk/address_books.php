@@ -24,6 +24,7 @@ return [
     'entries' => 'Záznamy',
     'entries_are_machines_user_keeps' => 'Záznamy predstavujú zariadenia, ktoré chcete mať poruke — automaticky sa synchronizujú s klientom RustDesk.',
     'everyone' => 'Všetci',
+    'my_devices' => 'Moje zariadenia',
     'new_shared' => 'Nový zdieľaný',
     'new_shared_address_book' => 'Nový zdieľaný adresár',
     'no_entries_in_this_address' => 'V tomto adresári nie sú žiadne záznamy.',

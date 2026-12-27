@@ -49,6 +49,7 @@ return [
     'audit_action_device_export' => 'Cihazlar dışa aktarıldı',
     'audit_action_device_group_move' => 'Cihazlar gruba taşındı',
     'audit_action_device_initiate' => 'Oturum başlatma izni değiştirildi',
+    'audit_action_device_password' => 'Cihaz parolası değiştirildi',
     'audit_action_device_reject' => 'Cihaz reddedildi',
     'audit_action_device_release_id' => 'ID sunucusunda ID serbest bırakıldı',
     'audit_action_device_restore' => 'Cihaz geri yüklendi',

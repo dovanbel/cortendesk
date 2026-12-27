@@ -24,6 +24,7 @@ return [
     'entries' => 'Wpisy',
     'entries_are_machines_user_keeps' => 'Wpisy to komputery, które użytkownik ma pod ręką — synchronizują się bezpośrednio z klientem RustDesk.',
     'everyone' => 'Wszyscy',
+    'my_devices' => 'Moje urządzenia',
     'new_shared' => 'Nowa wspólna',
     'new_shared_address_book' => 'Nowa wspólna książka adresowa',
     'no_entries_in_this_address' => 'Brak wpisów w tej książce adresowej.',

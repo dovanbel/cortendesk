@@ -24,6 +24,7 @@ return [
     'entries' => 'Записи',
     'entries_are_machines_user_keeps' => 'Записи — це пристрої, до яких користувач хоче мати швидкий доступ. Вони синхронізуються безпосередньо з клієнтом RustDesk.',
     'everyone' => 'Усі',
+    'my_devices' => 'Мої пристрої',
     'new_shared' => 'Нова спільна',
     'new_shared_address_book' => 'Нова спільна адресна книга',
     'no_entries_in_this_address' => 'У цій адресній книзі немає записів.',

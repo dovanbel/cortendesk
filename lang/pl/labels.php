@@ -49,6 +49,7 @@ return [
     'audit_action_device_export' => 'Wyeksportowano urządzenia',
     'audit_action_device_group_move' => 'Przeniesiono urządzenia do grupy',
     'audit_action_device_initiate' => 'Zmieniono uprawnienie do rozpoczynania sesji',
+    'audit_action_device_password' => 'Zmieniono hasło urządzenia',
     'audit_action_device_reject' => 'Odrzucono urządzenie',
     'audit_action_device_release_id' => 'ID zwolniony na serwerze ID',
     'audit_action_device_restore' => 'Przywrócono urządzenie',

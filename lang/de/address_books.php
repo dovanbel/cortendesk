@@ -24,6 +24,7 @@ return [
     'entries' => 'Einträge',
     'entries_are_machines_user_keeps' => 'Einträge sind die Geräte, die ein Benutzer griffbereit hat – sie werden direkt in den RustDesk-Client synchronisiert.',
     'everyone' => 'Alle',
+    'my_devices' => 'Meine Geräte',
     'new_shared' => 'Neu (geteilt)',
     'new_shared_address_book' => 'Neues geteiltes Adressbuch',
     'no_entries_in_this_address' => 'Keine Einträge in diesem Adressbuch.',

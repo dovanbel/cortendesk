@@ -24,6 +24,7 @@ return [
     'entries' => 'Bejegyzések',
     'entries_are_machines_user_keeps' => 'A bejegyzések azok a gépek, amelyeket a felhasználó kéznél tart — közvetlenül szinkronizálódnak a RustDesk-kliensbe.',
     'everyone' => 'Mindenki',
+    'my_devices' => 'Saját eszközeim',
     'new_shared' => 'Új megosztott',
     'new_shared_address_book' => 'Új megosztott címjegyzék',
     'no_entries_in_this_address' => 'Nincs bejegyzés ebben a címjegyzékben.',

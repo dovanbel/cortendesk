@@ -9,6 +9,7 @@ use App\Models\AddressBookRule;
 use App\Models\Device;
 use App\Models\Tag;
 use App\Models\User;
+use App\Services\AssignedDevicesBook;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -67,11 +68,13 @@ class AddressBookController extends Controller
         }
 
         [$page, $size] = $this->pagination($request);
-        $query = $book->entries()->orderBy('id');
-        $total = (clone $query)->count();
+        // The book of assigned devices is in no table; its entries came with it.
+        $entries = $book->exists ? $book->entries()->orderBy('id') : $book->entries;
+        $total = (clone $entries)->count();
 
-        $data = $query->forPage($page, $size)->get()
+        $data = ($book->exists ? $entries->forPage($page, $size)->get() : $entries->forPage($page, $size))
             ->map(fn (AddressBookEntry $e) => $this->peerJson($e, $book))
+            ->values()
             ->all();
 
         return response()->json(['total' => $total, 'data' => $data]);
@@ -369,6 +372,7 @@ class AddressBookController extends Controller
 
     /**
      * Shared books this user can access, with the effective permission rule.
+     * First the book of the devices assigned to them, if they have one.
      *
      * @return Collection<int, array{book: AddressBook, rule: int}>
      */
@@ -378,7 +382,7 @@ class AddressBookController extends Controller
             ? []
             : $user->groups()->pluck('user_groups.id')->all();
 
-        return AddressBook::query()
+        $shared = AddressBook::query()
             ->where('is_personal', false)
             ->with(['owner', 'rules'])
             ->get()
@@ -388,6 +392,10 @@ class AddressBookController extends Controller
             ->filter(fn (array $row) => $row['rule'] > 0)
             ->sortBy(fn (array $row) => $row['book']->name)
             ->values();
+
+        $own = AssignedDevicesBook::for($user, $shared->map(fn (array $row) => $row['book']->name));
+
+        return $own ? $shared->prepend(['book' => $own, 'rule' => AddressBookRule::PERM_READ]) : $shared;
     }
 
     /**
@@ -403,6 +411,15 @@ class AddressBookController extends Controller
     /** Resolve a book by guid and enforce the required permission level. */
     private function bookOrFail(Request $request, string $guid, int $required): AddressBook|JsonResponse
     {
+        if ($guid === AssignedDevicesBook::GUID) {
+            if ($required > AddressBookRule::PERM_READ) {
+                return response()->json(['error' => 'Permission denied']);
+            }
+
+            return AssignedDevicesBook::for($request->user())
+                ?? response()->json(['error' => 'Address book not found']);
+        }
+
         $book = AddressBook::where('guid', $guid)->first();
 
         if ($book === null) {

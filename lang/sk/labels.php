@@ -49,6 +49,7 @@ return [
     'audit_action_device_export' => 'Export zariadení',
     'audit_action_device_group_move' => 'Presun zariadení do skupiny',
     'audit_action_device_initiate' => 'Zmena povolenia začatia relácie',
+    'audit_action_device_password' => 'Zmena hesla zariadenia',
     'audit_action_device_reject' => 'Zamietnutie zariadenia',
     'audit_action_device_release_id' => 'Uvoľnenie ID na ID serveri',
     'audit_action_device_restore' => 'Obnovenie zariadenia',

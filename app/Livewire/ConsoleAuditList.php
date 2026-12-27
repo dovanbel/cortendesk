@@ -60,6 +60,7 @@ class ConsoleAuditList extends Component
         'device.enable' => 'Device enabled',
         'device.disable' => 'Device disabled',
         'device.initiate' => 'Session start permission changed',
+        'device.password' => 'Device password changed',
         'device.assign' => 'Device assigned',
         'device.group-move' => 'Devices moved to a group',
         'device.duplicate-dismiss' => 'Duplicate flag dismissed',
